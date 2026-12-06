@@ -2,6 +2,8 @@
 
 Особистий сайт-портфоліо **Iryna Myrna** (Kharkiv, Ukraine | Remote / Hybrid) з прикладами аналітичних кейсів, описом технічного стеку та практичного досвіду.
 
+https://iren76025-ctrl.github.io/data-analyst-portfolio/ 
+
 🌐 **Live Website:** `https://iren76025-ctrl.github.io/`
 
 ## 📌 Про мене
