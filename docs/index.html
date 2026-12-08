@@ -23,7 +23,6 @@
       --bg-subtle: #eff2f1;
       --text-main: #111827;
       --text-muted: #4b5563;
-      /* Насичений глибокий teal-смарагд із контрастом > 7:1 (WCAG AAA) */
       --accent: #0f5257;
       --accent-hover: #09383c;
       --accent-text: #ffffff;
@@ -61,7 +60,6 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
-      /* Інженерно-аналітична координатна сітка у стилі дата-журналістики */
       background-image: 
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
@@ -133,6 +131,12 @@
       color: var(--accent);
     }
 
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .theme-btn {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -150,6 +154,36 @@
 
     .theme-btn:hover {
       border-color: var(--accent);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 10px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--accent);
+    }
+
+    .lang-btn.active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 600;
     }
 
     /* Hero Section */
@@ -737,17 +771,23 @@
         IRYNA MYRNA
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#about">About Me</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Portfolio Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education & Courses</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-i18n="nav_about">Про мене</a>
+        <a href="#skills" data-i18n="nav_skills">Навички</a>
+        <a href="#projects" data-i18n="nav_projects">Проєкти</a>
+        <a href="#experience" data-i18n="nav_experience">Досвід</a>
+        <a href="#education" data-i18n="nav_education">Освіта</a>
+        <a href="#contact" data-i18n="nav_contact">Контакти</a>
       </nav>
-      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">
-        <span id="themeIcon">☾</span>
-        <span id="themeLabel">Dark</span>
-      </button>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" id="langUk" data-lang="uk">UA</button>
+          <button class="lang-btn" id="langEn" data-lang="en">EN</button>
+        </div>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">
+          <span id="themeIcon">☾</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -757,19 +797,19 @@
       <div class="hero-grid">
         <div>
           <div class="hero-badge">
-            <span>Kharkiv, Ukraine</span>
+            <span data-i18n="hero_location">Харків, Україна</span>
             <span>•</span>
-            <span>Remote / Hybrid</span>
+            <span data-i18n="hero_format">Віддалено / Гібрид</span>
           </div>
           <h1 class="hero-name">Iryna Myrna</h1>
           <p class="hero-role">Junior Data Analyst</p>
-          <p class="hero-pitch">
+          <p class="hero-pitch" data-i18n="hero_pitch">
             Перетворюю бізнес-питання на рішення на основі даних за допомогою SQL, Python, Tableau та Google Sheets. Поєдную 2 роки досвіду в ритейл-аудиті цін і веденні структурованих баз даних із практичними проєктами з cohort analysis, retention та revenue dynamics.
           </p>
           <div class="hero-actions">
             <a href="mailto:iren76025@gmail.com" class="btn btn-primary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              Contact
+              <span data-i18n="btn_contact">Зв'язатися</span>
             </a>
             <a href="https://www.linkedin.com/in/iryna-myrna-561008190/" target="_blank" rel="noopener" class="btn btn-secondary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -785,7 +825,6 @@
         <div class="hero-photo-wrap">
           <div class="photo-frame">
             <div class="photo-inner">
-              <!-- Збережіть ваше фото в ту ж папку з назвою photo.jpg -->
               <img src="photo.jpg" alt="Iryna Myrna — Junior Data Analyst" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="photo-fallback" style="display:none;">
                 <span class="initials">IM</span>
@@ -800,38 +839,38 @@
     <!-- About Me -->
     <section id="about" class="fade-in">
       <div class="section-header">
-        <span class="section-index">01 / PROFILE</span>
-        <h2>About Me</h2>
+        <span class="section-index" data-i18n="about_idx">01 / ПРОФІЛЬ</span>
+        <h2 data-i18n="about_title">Про мене</h2>
       </div>
       <div class="about-grid">
         <div class="about-content">
-          <p>
+          <p data-i18n="about_p1">
             Я — Junior Data Analyst, орієнтована на бізнес-, продуктову та клієнтську аналітику. Маю практичний досвід виконання наскрізних портфоліо-проєктів: від очищення сирих датасетів і проєктування реляційних таблиць до розрахунку продуктових метрик та побудови інтерактивних дашбордів.
           </p>
-          <p>
+          <p data-i18n-html="about_p2">
             Мій технічний стек охоплює <strong>SQL (SQLite, DBeaver)</strong>, <strong>Python (pandas, NumPy, matplotlib, seaborn)</strong>, <strong>Tableau Public</strong> та просунутий рівень <strong>Google Sheets / Excel</strong>. У своїх дослідженнях я фокусуюся на когортному аналізі (Cohort Analysis), утриманні клієнтів (Retention), динаміці доходу (Revenue) та ефективності каналів залучення.
           </p>
-          <p>
+          <p data-i18n-html="about_p3">
             Попередній 2-річний досвід у <strong>Retail Price Monitoring & Audit</strong> навчив мене працювати з великими масивами табличних даних, перевіряти їхню точність, виявляти аномалії. Шукаю позицію <strong>Junior Data Analyst</strong>, де зможу приносити користь команді через точні дані та зрозумілу візуалізацію.
           </p>
         </div>
 
         <aside class="about-highlights" aria-label="Quick Summary">
           <div class="highlight-row">
-            <span class="highlight-label">Location & Format</span>
-            <span class="highlight-val">Kharkiv, Ukraine (Remote / Hybrid)</span>
+            <span class="highlight-label" data-i18n="hl_loc_lbl">Локація та формат</span>
+            <span class="highlight-val" data-i18n="hl_loc_val">Харків, Україна (Remote / Hybrid)</span>
           </div>
           <div class="highlight-row">
-            <span class="highlight-label">Analytical Background</span>
-            <span class="highlight-val">2 Years in Retail Price Audit & Reporting</span>
+            <span class="highlight-label" data-i18n="hl_bg_lbl">Аналітичний бекграунд</span>
+            <span class="highlight-val" data-i18n="hl_bg_val">2 роки в ритейл-аудиті цін та звітності</span>
           </div>
           <div class="highlight-row">
-            <span class="highlight-label">Core Focus</span>
-            <span class="highlight-val">Cohort, Retention, Revenue & Channel Analytics</span>
+            <span class="highlight-label" data-i18n="hl_focus_lbl">Ключовий фокус</span>
+            <span class="highlight-val" data-i18n="hl_focus_val">Cohort, Retention, Revenue & Channel Analytics</span>
           </div>
           <div class="highlight-row">
-            <span class="highlight-label">Languages</span>
-            <span class="highlight-val">Ukrainian (Native), English (B1+ / Intermediate)</span>
+            <span class="highlight-label" data-i18n="hl_lang_lbl">Мови</span>
+            <span class="highlight-val" data-i18n="hl_lang_val">Українська (Рідна), Англійська (B1+ / Intermediate)</span>
           </div>
         </aside>
       </div>
@@ -840,12 +879,12 @@
     <!-- Skills -->
     <section id="skills" class="fade-in">
       <div class="section-header">
-        <span class="section-index">02 / STACK</span>
-        <h2>Skills</h2>
+        <span class="section-index" data-i18n="skills_idx">02 / СТЕК</span>
+        <h2 data-i18n="skills_title">Навички</h2>
       </div>
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Data Analysis</h3>
+          <h3 data-i18n="skill_cat_1">Аналіз даних</h3>
           <div class="skill-tags">
             <span class="tag">Exploratory Data Analysis (EDA)</span>
             <span class="tag">Data Cleaning</span>
@@ -858,7 +897,7 @@
         </div>
 
         <div class="skill-card">
-          <h3>SQL & Databases</h3>
+          <h3 data-i18n="skill_cat_2">SQL та бази даних</h3>
           <div class="skill-tags">
             <span class="tag">SQL</span>
             <span class="tag">SQLite</span>
@@ -883,7 +922,7 @@
         </div>
 
         <div class="skill-card">
-          <h3>BI & Visualization</h3>
+          <h3 data-i18n="skill_cat_4">BI та візуалізація</h3>
           <div class="skill-tags">
             <span class="tag">Tableau Public</span>
             <span class="tag">Calculated Fields</span>
@@ -895,7 +934,7 @@
         </div>
 
         <div class="skill-card">
-          <h3>Tools</h3>
+          <h3 data-i18n="skill_cat_5">Інструменти</h3>
           <div class="skill-tags">
             <span class="tag">Google Sheets</span>
             <span class="tag">Excel</span>
@@ -911,22 +950,22 @@
     <!-- Portfolio Projects -->
     <section id="projects" class="fade-in">
       <div class="section-header">
-        <span class="section-index">03 / CASE STUDIES</span>
-        <h2>Portfolio Projects</h2>
+        <span class="section-index" data-i18n="proj_idx">03 / КЕЙСИ</span>
+        <h2 data-i18n="proj_title">Портфоліо-проєкти</h2>
       </div>
       <div class="projects-grid">
 
         <!-- Project 1: Tableau Dashboard -->
         <article class="project-card">
           <div>
-            <span class="project-num">PROJECT 01 • BI & VISUALIZATION</span>
-            <h3>Tableau Dashboard: Customer Cohort Analysis (E-commerce)</h3>
-            <p class="project-desc">
+            <span class="project-num" data-i18n="p1_num">ПРОЄКТ 01 • BI ТА ВІЗУАЛІЗАЦІЯ</span>
+            <h3 data-i18n="p1_title">Tableau Dashboard: Когортний аналіз клієнтів (E-commerce)</h3>
+            <p class="project-desc" data-i18n="p1_desc">
               Інтерактивний дашборд у Tableau Public для аналізу утримання клієнтів (retention) та динаміки доходу по місячних когортах у розрізі каналів замовлення, статусів і способів оплати.
             </p>
             <ul class="project-insights">
-              <li>Виявлено найсильнішу когорту — липень 2025 (452 нових клієнти та найвищий cohort revenue) і пік замовлень у серпні (1 409).</li>
-              <li>Створено retention curve, retention heatmap та фільтри за Order Channel, Order Status і Payment Method для швидкого пошуку просідань після 1-го місяця (49–60% retention).</li>
+              <li data-i18n="p1_i1">Виявлено найсильнішу когорту — липень 2025 (452 нових клієнти та найвищий cohort revenue) і пік замовлень у серпні (1 409).</li>
+              <li data-i18n="p1_i2">Створено retention curve, retention heatmap та фільтри за Order Channel, Order Status і Payment Method для швидкого пошуку просідань після 1-го місяця (49–60% retention).</li>
             </ul>
           </div>
           <div>
@@ -937,8 +976,8 @@
               <span>Cohort Heatmap</span>
             </div>
             <div class="project-links">
-              <a href="https://public.tableau.com/app/profile/iryna.myrna/viz/CustomerCohortAnalysisE-commerse/CohortAnalysis" target="_blank" rel="noopener" class="link-btn">
-                Open Tableau Dashboard ↗
+              <a href="https://public.tableau.com/app/profile/iryna.myrna/viz/CustomerCohortAnalysisE-commerse/CohortAnalysis" target="_blank" rel="noopener" class="link-btn" data-i18n="p1_link">
+                Відкрити Tableau дашборд ↗
               </a>
             </div>
           </div>
@@ -947,14 +986,14 @@
         <!-- Project 2: Python EDA -->
         <article class="project-card">
           <div>
-            <span class="project-num">PROJECT 02 • PYTHON & EDA</span>
-            <h3>Python EDA & Customer Cohort Analysis</h3>
-            <p class="project-desc">
+            <span class="project-num" data-i18n="p2_num">ПРОЄКТ 02 • PYTHON ТА EDA</span>
+            <h3 data-i18n="p2_title">Python EDA та когортний аналіз клієнтів</h3>
+            <p class="project-desc" data-i18n="p2_desc">
               Дослідницький аналіз e-commerce датасету в Python: очищення даних, обробка пропущених значень, перевірка розподілів, когортний аналіз та візуалізація поведінкових трендів.
             </p>
             <ul class="project-insights">
-              <li>Автоматизовано розрахунок когортних матриць утримання клієнтів та побудову теплових карт за допомогою pandas і matplotlib.</li>
-              <li>Результати оформлено у вигляді відтворюваного коду на GitHub та інтерактивного HTML-дашборду на GitHub Pages.</li>
+              <li data-i18n="p2_i1">Автоматизовано розрахунок когортних матриць утримання клієнтів та побудову теплових карт за допомогою pandas і matplotlib.</li>
+              <li data-i18n="p2_i2">Результати оформлено у вигляді відтворюваного коду на GitHub та інтерактивного HTML-дашборду на GitHub Pages.</li>
             </ul>
           </div>
           <div>
@@ -966,11 +1005,11 @@
               <span>GitHub Pages</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/iren76025-ctrl/python-eda-cohort-analysis" target="_blank" rel="noopener" class="link-btn">
-                GitHub Repo ↗
+              <a href="https://github.com/iren76025-ctrl/python-eda-cohort-analysis" target="_blank" rel="noopener" class="link-btn" data-i18n="p2_link1">
+                GitHub репозиторій ↗
               </a>
-              <a href="https://iren76025-ctrl.github.io/python-eda-cohort-analysis/" target="_blank" rel="noopener" class="link-btn">
-                HTML Dashboard ↗
+              <a href="https://iren76025-ctrl.github.io/python-eda-cohort-analysis/" target="_blank" rel="noopener" class="link-btn" data-i18n="p2_link2">
+                HTML дашборд ↗
               </a>
             </div>
           </div>
@@ -979,14 +1018,14 @@
         <!-- Project 3: SQL Analysis -->
         <article class="project-card">
           <div>
-            <span class="project-num">PROJECT 03 • SQL & RELATIONAL DB</span>
-            <h3>SQL Analysis: Customer Acquisition Channels</h3>
-            <p class="project-desc">
+            <span class="project-num" data-i18n="p3_num">ПРОЄКТ 03 • SQL ТА РЕЛЯЦІЙНІ БД</span>
+            <h3 data-i18n="p3_title">SQL-аналіз: Канали залучення клієнтів</h3>
+            <p class="project-desc" data-i18n="p3_desc">
               Оцінка ефективності каналів залучення клієнтів та генерації доходу на основі реляційної бази даних, спроєктованої з нуля з сирих CSV-файлів.
             </p>
             <ul class="project-insights">
-              <li>Імпортовано CSV-датасети в SQLite та спроєктовано зв'язані таблиці з Primary та Foreign Keys у DBeaver.</li>
-              <li>Написано аналітичні SQL-запити (JOIN, CTE, агрегації) для визначення найбільш конверсійних джерел трафіку та задокументовано висновки в README.</li>
+              <li data-i18n="p3_i1">Імпортовано CSV-датасети в SQLite та спроєктовано зв'язані таблиці з Primary та Foreign Keys у DBeaver.</li>
+              <li data-i18n="p3_i2">Написано аналітичні SQL-запити (JOIN, CTE, агрегації) для визначення найбільш конверсійних джерел трафіку та задокументовано висновки в README.</li>
             </ul>
           </div>
           <div>
@@ -998,11 +1037,11 @@
               <span>Relational Schema</span>
             </div>
             <div class="project-links">
-              <a href="https://github.com/iren76025-ctrl/-customer-acquisition-sql-analysis" target="_blank" rel="noopener" class="link-btn">
-                GitHub Repo ↗
+              <a href="https://github.com/iren76025-ctrl/-customer-acquisition-sql-analysis" target="_blank" rel="noopener" class="link-btn" data-i18n="p3_link1">
+                GitHub репозиторій ↗
               </a>
-              <a href="https://github.com/iren76025-ctrl/-customer-acquisition-sql-analysis/blob/main/README.md" target="_blank" rel="noopener" class="link-btn">
-                Case Study README ↗
+              <a href="https://github.com/iren76025-ctrl/-customer-acquisition-sql-analysis/blob/main/README.md" target="_blank" rel="noopener" class="link-btn" data-i18n="p3_link2">
+                Опис кейсу (README) ↗
               </a>
             </div>
           </div>
@@ -1011,14 +1050,14 @@
         <!-- Project 4: Google Sheets -->
         <article class="project-card">
           <div>
-            <span class="project-num">PROJECT 04 • SPREADSHEETS MODELING</span>
-            <h3>Customer Cohort Analysis in Google Sheets: Retention & Revenue</h3>
-            <p class="project-desc">
-              Динамічна когортна модель у Google Sheets для відстеження місячного retention rate, revenue та cumulative revenue across cohort periods.
+            <span class="project-num" data-i18n="p4_num">ПРОЄКТ 04 • МОДЕЛЮВАННЯ В ТАБЛИЦЯХ</span>
+            <h3 data-i18n="p4_title">Когортний аналіз клієнтів у Google Sheets: Retention & Revenue</h3>
+            <p class="project-desc" data-i18n="p4_desc">
+              Динамічна когортна модель у Google Sheets для відстеження місячного retention rate, revenue та кумулятивного доходу за когортними періодами.
             </p>
             <ul class="project-insights">
-              <li>Побудовано зведені таблиці та когортну сітку з умовним форматуванням, що виділяє найприбутковіші когорти (лідер — липень 2025, 452 клієнти).</li>
-              <li>Визначено базовий рівень утримання 50–60% після першого місяця та сформовано гіпотези для зменшення відтоку (churn).</li>
+              <li data-i18n="p4_i1">Побудовано зведені таблиці та когортну сітку з умовним форматуванням, що виділяє найприбутковіші когорти (лідер — липень 2025, 452 клієнти).</li>
+              <li data-i18n="p4_i2">Визначено базовий рівень утримання 50–60% після першого місяця та сформовано гіпотези для зменшення відтоку (churn).</li>
             </ul>
           </div>
           <div>
@@ -1029,8 +1068,8 @@
               <span>Conditional Formatting</span>
             </div>
             <div class="project-links">
-              <a href="https://docs.google.com/spreadsheets/d/1Q7KAfzhW8A6Jkqp0ocOU2s8nyFViVQfNqf2KV7SOFs0/edit?gid=152465681#gid=152465681" target="_blank" rel="noopener" class="link-btn">
-                Open Google Sheet ↗
+              <a href="https://docs.google.com/spreadsheets/d/1Q7KAfzhW8A6Jkqp0ocOU2s8nyFViVQfNqf2KV7SOFs0/edit?gid=152465681#gid=152465681" target="_blank" rel="noopener" class="link-btn" data-i18n="p4_link">
+                Відкрити Google Sheet ↗
               </a>
             </div>
           </div>
@@ -1042,16 +1081,16 @@
     <!-- Experience -->
     <section id="experience" class="fade-in">
       <div class="section-header">
-        <span class="section-index">04 / BACKGROUND</span>
-        <h2>Experience</h2>
+        <span class="section-index" data-i18n="exp_idx">04 / ДОСВІД</span>
+        <h2 data-i18n="exp_title">Досвід роботи</h2>
       </div>
       <div class="timeline-list">
         <div class="timeline-item">
-          <h3>Retail Price Monitoring & Audit Specialist</h3>
-          <span class="timeline-meta">November 2024 — October 2026 • Kharkiv, Ukraine (Remote)</span>
+          <h3 data-i18n="exp_role">Спеціаліст з моніторингу та аудиту роздрібних цін</h3>
+          <span class="timeline-meta" data-i18n="exp_meta">Листопад 2024 — Жовтень 2026 • Харків, Україна (Віддалено)</span>
           <ul>
-            <li>Проводила систематичний моніторинг, збір та аудит роздрібних цін конкурентів і товарного асортименту у великих табличних масивах даних.</li>
-            <li>Перевіряла точність і цілісність даних (data validation), виявляла цінові розбіжності та підтримувала структуровані бази даних.</li>
+            <li data-i18n="exp_l1">Проводила систематичний моніторинг, збір та аудит роздрібних цін конкурентів і товарного асортименту у великих табличних масивах даних.</li>
+            <li data-i18n="exp_l2">Перевіряла точність і цілісність даних (data validation), виявляла цінові розбіжності та підтримувала структуровані бази даних.</li>
           </ul>
         </div>
       </div>
@@ -1060,31 +1099,29 @@
     <!-- Education & Courses -->
     <section id="education" class="fade-in">
       <div class="section-header">
-        <span class="section-index">05 / LEARNING</span>
-        <h2>Education & Courses</h2>
+        <span class="section-index" data-i18n="edu_idx">05 / НАВЧАННЯ</span>
+        <h2 data-i18n="edu_title">Освіта та курси</h2>
       </div>
       <div class="timeline-list">
         <div class="timeline-item">
           <h3>Data Analyst for Beginners: Portfolio-Based Course</h3>
-          <span class="timeline-meta">Relevant Coursework & Practical Projects</span>
-          <p>
+          <span class="timeline-meta" data-i18n="edu1_meta">Профільні курси та практичні проєкти</span>
+          <p data-i18n="edu1_desc">
             Комплексна практична програма: Google Sheets, SQL, Tableau, Python, Exploratory Data Analysis (EDA), cohort analysis та розробка аналітичного портфоліо на GitHub.
           </p>
         </div>
 
         <div class="timeline-item">
           <h3>SQL for Data Analysis & Python for Data Analysis</h3>
-          <span class="timeline-meta">Specialized Technical Courses</span>
-          <p>
+          <span class="timeline-meta" data-i18n="edu2_meta">Спеціалізовані технічні курси</span>
+          <p data-i18n-html="edu2_desc">
             <strong>SQL:</strong> написання аналітичних запитів із використанням SELECT, JOIN, GROUP BY, агрегацій та CTE. <strong>Python:</strong> очищення даних, EDA та візуалізація з бібліотекою pandas.
           </p>
         </div>
 
         <div class="timeline-item">
-          <h3>O. M. Beketov National University of Urban Economy in Kharkiv</h3>
-          <span class="timeline-meta">Higher Education • Focus: Marketing / Marketing Management</span>
-          <p>
-          </p>
+          <h3 data-i18n="edu3_title">Харківський національний університет міського господарства імені О. М. Бекетова</h3>
+          <span class="timeline-meta" data-i18n="edu3_meta">Вища освіта • Спеціальність: Маркетинг / Маркетинговий менеджмент</span>
         </div>
       </div>
     </section>
@@ -1092,11 +1129,11 @@
     <!-- Contact -->
     <section id="contact" class="fade-in">
       <div class="section-header">
-        <span class="section-index">06 / GET IN TOUCH</span>
-        <h2>Contact</h2>
+        <span class="section-index" data-i18n="cnt_idx">06 / ЗВ'ЯЗОК</span>
+        <h2 data-i18n="cnt_title">Контакти</h2>
       </div>
       <div class="contact-box">
-        <p class="contact-text">
+        <p class="contact-text" data-i18n-html="cnt_text">
           Відкрита до пропозицій на позицію <strong>Junior Data Analyst</strong> (Remote або Hybrid у Харкові), тестових завдань та співбесід. Зв'яжіться зі мною зручним способом:
         </p>
         <div class="contact-grid">
@@ -1137,17 +1174,204 @@
   </main>
 
   <footer>
-    <div class="container">
-      © 2026 IRYNA MYRNA • Junior Data Analyst • Kharkiv, Ukraine • +380 66 186 82 41
+    <div class="container" data-i18n="footer_text">
+      © 2026 IRYNA MYRNA • Junior Data Analyst • Харків, Україна • +380 66 186 82 41
     </div>
   </footer>
 
   <script>
+    // Translations Dictionary
+    const translations = {
+      uk: {
+        nav_about: "Про мене",
+        nav_skills: "Навички",
+        nav_projects: "Проєкти",
+        nav_experience: "Досвід",
+        nav_education: "Освіта",
+        nav_contact: "Контакти",
+        hero_location: "Харків, Україна",
+        hero_format: "Віддалено / Гібрид",
+        hero_pitch: "Перетворюю бізнес-питання на рішення на основі даних за допомогою SQL, Python, Tableau та Google Sheets. Поєдную 2 роки досвіду в ритейл-аудиті цін і веденні структурованих баз даних із практичними проєктами з cohort analysis, retention та revenue dynamics.",
+        btn_contact: "Зв'язатися",
+        about_idx: "01 / ПРОФІЛЬ",
+        about_title: "Про мене",
+        about_p1: "Я — Junior Data Analyst, орієнтована на бізнес-, продуктову та клієнтську аналітику. Маю практичний досвід виконання наскрізних портфоліо-проєктів: від очищення сирих датасетів і проєктування реляційних таблиць до розрахунку продуктових метрик та побудови інтерактивних дашбордів.",
+        about_p2: "Мій технічний стек охоплює <strong>SQL (SQLite, DBeaver)</strong>, <strong>Python (pandas, NumPy, matplotlib, seaborn)</strong>, <strong>Tableau Public</strong> та просунутий рівень <strong>Google Sheets / Excel</strong>. У своїх дослідженнях я фокусуюся на когортному аналізі (Cohort Analysis), утриманні клієнтів (Retention), динаміці доходу (Revenue) та ефективності каналів залучення.",
+        about_p3: "Попередній 2-річний досвід у <strong>Retail Price Monitoring & Audit</strong> навчив мене працювати з великими масивами табличних даних, перевіряти їхню точність, виявляти аномалії. Шукаю позицію <strong>Junior Data Analyst</strong>, де зможу приносити користь команді через точні дані та зрозумілу візуалізацію.",
+        hl_loc_lbl: "Локація та формат",
+        hl_loc_val: "Харків, Україна (Remote / Hybrid)",
+        hl_bg_lbl: "Аналітичний бекграунд",
+        hl_bg_val: "2 роки в ритейл-аудиті цін та звітності",
+        hl_focus_lbl: "Ключовий фокус",
+        hl_focus_val: "Cohort, Retention, Revenue & Channel Analytics",
+        hl_lang_lbl: "Мови",
+        hl_lang_val: "Українська (Рідна), Англійська (B1+ / Intermediate)",
+        skills_idx: "02 / СТЕК",
+        skills_title: "Навички",
+        skill_cat_1: "Аналіз даних",
+        skill_cat_2: "SQL та бази даних",
+        skill_cat_4: "BI та візуалізація",
+        skill_cat_5: "Інструменти",
+        proj_idx: "03 / КЕЙСИ",
+        proj_title: "Портфоліо-проєкти",
+        p1_num: "ПРОЄКТ 01 • BI ТА ВІЗУАЛІЗАЦІЯ",
+        p1_title: "Tableau Dashboard: Когортний аналіз клієнтів (E-commerce)",
+        p1_desc: "Інтерактивний дашборд у Tableau Public для аналізу утримання клієнтів (retention) та динаміки доходу по місячних когортах у розрізі каналів замовлення, статусів і способів оплати.",
+        p1_i1: "Виявлено найсильнішу когорту — липень 2025 (452 нових клієнти та найвищий cohort revenue) і пік замовлень у серпні (1 409).",
+        p1_i2: "Створено retention curve, retention heatmap та фільтри за Order Channel, Order Status і Payment Method для швидкого пошуку просідань після 1-го місяця (49–60% retention).",
+        p1_link: "Відкрити Tableau дашборд ↗",
+        p2_num: "ПРОЄКТ 02 • PYTHON ТА EDA",
+        p2_title: "Python EDA та когортний аналіз клієнтів",
+        p2_desc: "Дослідницький аналіз e-commerce датасету в Python: очищення даних, обробка пропущених значень, перевірка розподілів, когортний аналіз та візуалізація поведінкових трендів.",
+        p2_i1: "Автоматизовано розрахунок когортних матриць утримання клієнтів та побудову теплових карт за допомогою pandas і matplotlib.",
+        p2_i2: "Результати оформлено у вигляді відтворюваного коду на GitHub та інтерактивного HTML-дашборду на GitHub Pages.",
+        p2_link1: "GitHub репозиторій ↗",
+        p2_link2: "HTML дашборд ↗",
+        p3_num: "ПРОЄКТ 03 • SQL ТА РЕЛЯЦІЙНІ БД",
+        p3_title: "SQL-аналіз: Канали залучення клієнтів",
+        p3_desc: "Оцінка ефективності каналів залучення клієнтів та генерації доходу на основі реляційної бази даних, спроєктованої з нуля з сирих CSV-файлів.",
+        p3_i1: "Імпортовано CSV-датасети в SQLite та спроєктовано зв'язані таблиці з Primary та Foreign Keys у DBeaver.",
+        p3_i2: "Написано аналітичні SQL-запити (JOIN, CTE, агрегації) для визначення найбільш конверсійних джерел трафіку та задокументовано висновки в README.",
+        p3_link1: "GitHub репозиторій ↗",
+        p3_link2: "Опис кейсу (README) ↗",
+        p4_num: "ПРОЄКТ 04 • МОДЕЛЮВАННЯ В ТАБЛИЦЯХ",
+        p4_title: "Когортний аналіз клієнтів у Google Sheets: Retention & Revenue",
+        p4_desc: "Динамічна когортна модель у Google Sheets для відстеження місячного retention rate, revenue та кумулятивного доходу за когортними періодами.",
+        p4_i1: "Побудовано зведені таблиці та когортну сітку з умовним форматуванням, що виділяє найприбутковіші когорти (лідер — липень 2025, 452 клієнти).",
+        p4_i2: "Визначено базовий рівень утримання 50–60% після першого місяця та сформовано гіпотези для зменшення відтоку (churn).",
+        p4_link: "Відкрити Google Sheet ↗",
+        exp_idx: "04 / ДОСВІД",
+        exp_title: "Досвід роботи",
+        exp_role: "Спеціаліст з моніторингу та аудиту роздрібних цін",
+        exp_meta: "Листопад 2024 — Жовтень 2026 • Харків, Україна (Віддалено)",
+        exp_l1: "Проводила систематичний моніторинг, збір та аудит роздрібних цін конкурентів і товарного асортименту у великих табличних масивах даних.",
+        exp_l2: "Перевіряла точність і цілісність даних (data validation), виявляла цінові розбіжності та підтримувала структуровані бази даних.",
+        edu_idx: "05 / НАВЧАННЯ",
+        edu_title: "Освіта та курси",
+        edu1_meta: "Профільні курси та практичні проєкти",
+        edu1_desc: "Комплексна практична програма: Google Sheets, SQL, Tableau, Python, Exploratory Data Analysis (EDA), cohort analysis та розробка аналітичного портфоліо на GitHub.",
+        edu2_meta: "Спеціалізовані технічні курси",
+        edu2_desc: "<strong>SQL:</strong> написання аналітичних запитів із використанням SELECT, JOIN, GROUP BY, агрегацій та CTE. <strong>Python:</strong> очищення даних, EDA та візуалізація з бібліотекою pandas.",
+        edu3_title: "Харківський національний університет міського господарства імені О. М. Бекетова",
+        edu3_meta: "Вища освіта • Спеціальність: Маркетинг / Маркетинговий менеджмент",
+        cnt_idx: "06 / ЗВ'ЯЗОК",
+        cnt_title: "Контакти",
+        cnt_text: "Відкрита до пропозицій на позицію <strong>Junior Data Analyst</strong> (Remote або Hybrid у Харкові), тестових завдань та співбесід. Зв'яжіться зі мною зручним способом:",
+        footer_text: "© 2026 IRYNA MYRNA • Junior Data Analyst • Харків, Україна • +380 66 186 82 41"
+      },
+      en: {
+        nav_about: "About Me",
+        nav_skills: "Skills",
+        nav_projects: "Portfolio Projects",
+        nav_experience: "Experience",
+        nav_education: "Education & Courses",
+        nav_contact: "Contact",
+        hero_location: "Kharkiv, Ukraine",
+        hero_format: "Remote / Hybrid",
+        hero_pitch: "Turning business questions into data-driven decisions using SQL, Python, Tableau, and Google Sheets. Combining 2 years of experience in retail price auditing and structured database management with hands-on projects in cohort analysis, retention, and revenue dynamics.",
+        btn_contact: "Contact",
+        about_idx: "01 / PROFILE",
+        about_title: "About Me",
+        about_p1: "I am a Junior Data Analyst focused on business, product, and customer analytics. I have hands-on experience delivering end-to-end portfolio projects: from cleaning raw datasets and designing relational schemas to calculating product metrics and building interactive dashboards.",
+        about_p2: "My technical stack includes <strong>SQL (SQLite, DBeaver)</strong>, <strong>Python (pandas, NumPy, matplotlib, seaborn)</strong>, <strong>Tableau Public</strong>, and advanced <strong>Google Sheets / Excel</strong>. In my research, I focus on Cohort Analysis, customer Retention, Revenue dynamics, and acquisition channel efficiency.",
+        about_p3: "My previous 2 years of experience in <strong>Retail Price Monitoring & Audit</strong> taught me how to work with large tabular datasets, validate data accuracy, and detect anomalies. I am looking for a <strong>Junior Data Analyst</strong> role where I can bring value to the team through accurate data and clear visualization.",
+        hl_loc_lbl: "Location & Format",
+        hl_loc_val: "Kharkiv, Ukraine (Remote / Hybrid)",
+        hl_bg_lbl: "Analytical Background",
+        hl_bg_val: "2 Years in Retail Price Audit & Reporting",
+        hl_focus_lbl: "Core Focus",
+        hl_focus_val: "Cohort, Retention, Revenue & Channel Analytics",
+        hl_lang_lbl: "Languages",
+        hl_lang_val: "Ukrainian (Native), English (B1+ / Intermediate)",
+        skills_idx: "02 / STACK",
+        skills_title: "Skills",
+        skill_cat_1: "Data Analysis",
+        skill_cat_2: "SQL & Databases",
+        skill_cat_4: "BI & Visualization",
+        skill_cat_5: "Tools",
+        proj_idx: "03 / CASE STUDIES",
+        proj_title: "Portfolio Projects",
+        p1_num: "PROJECT 01 • BI & VISUALIZATION",
+        p1_title: "Tableau Dashboard: Customer Cohort Analysis (E-commerce)",
+        p1_desc: "Interactive dashboard in Tableau Public analyzing customer retention and revenue dynamics across monthly cohorts by order channel, order status, and payment method.",
+        p1_i1: "Identified the strongest cohort — July 2025 (452 new customers and highest cohort revenue) and peak order volume in August (1,409 orders).",
+        p1_i2: "Built a retention curve, retention heatmap, and interactive filters for Order Channel, Order Status, and Payment Method to pinpoint drop-offs after Month 1 (49–60% retention).",
+        p1_link: "Open Tableau Dashboard ↗",
+        p2_num: "PROJECT 02 • PYTHON & EDA",
+        p2_title: "Python EDA & Customer Cohort Analysis",
+        p2_desc: "Exploratory data analysis of an e-commerce dataset in Python: data cleaning, handling missing values, distribution checks, cohort analysis, and behavioral trend visualization.",
+        p2_i1: "Automated customer retention cohort matrix calculations and heatmap generation using pandas and matplotlib.",
+        p2_i2: "Delivered reproducible code on GitHub alongside an interactive HTML dashboard hosted on GitHub Pages.",
+        p2_link1: "GitHub Repo ↗",
+        p2_link2: "HTML Dashboard ↗",
+        p3_num: "PROJECT 03 • SQL & RELATIONAL DB",
+        p3_title: "SQL Analysis: Customer Acquisition Channels",
+        p3_desc: "Evaluating customer acquisition channel performance and revenue generation using a relational database designed from scratch from raw CSV files.",
+        p3_i1: "Imported CSV datasets into SQLite and designed relational tables with Primary and Foreign Keys in DBeaver.",
+        p3_i2: "Wrote analytical SQL queries (JOIN, CTE, aggregations) to identify top-converting traffic sources and documented findings in the README.",
+        p3_link1: "GitHub Repo ↗",
+        p3_link2: "Case Study README ↗",
+        p4_num: "PROJECT 04 • SPREADSHEETS MODELING",
+        p4_title: "Customer Cohort Analysis in Google Sheets: Retention & Revenue",
+        p4_desc: "Dynamic cohort model in Google Sheets tracking monthly retention rate, revenue, and cumulative revenue across cohort periods.",
+        p4_i1: "Built pivot tables and a cohort grid with conditional formatting highlighting top-performing cohorts (leader — July 2025, 452 customers).",
+        p4_i2: "Established a 50–60% baseline retention rate after Month 1 and formulated hypotheses to reduce customer churn.",
+        p4_link: "Open Google Sheet ↗",
+        exp_idx: "04 / BACKGROUND",
+        exp_title: "Experience",
+        exp_role: "Retail Price Monitoring & Audit Specialist",
+        exp_meta: "November 2024 — October 2026 • Kharkiv, Ukraine (Remote)",
+        exp_l1: "Conducted systematic monitoring, collection, and auditing of competitor retail prices and product assortments across large tabular datasets.",
+        exp_l2: "Performed data validation to ensure accuracy and integrity, identified pricing discrepancies, and maintained structured databases.",
+        edu_idx: "05 / LEARNING",
+        edu_title: "Education & Courses",
+        edu1_meta: "Relevant Coursework & Practical Projects",
+        edu1_desc: "Comprehensive hands-on program covering Google Sheets, SQL, Tableau, Python, Exploratory Data Analysis (EDA), cohort analysis, and building a GitHub analytics portfolio.",
+        edu2_meta: "Specialized Technical Courses",
+        edu2_desc: "<strong>SQL:</strong> writing analytical queries using SELECT, JOIN, GROUP BY, aggregations, and CTEs. <strong>Python:</strong> data cleaning, EDA, and visualization with pandas.",
+        edu3_title: "O. M. Beketov National University of Urban Economy in Kharkiv",
+        edu3_meta: "Higher Education • Focus: Marketing / Marketing Management",
+        cnt_idx: "06 / GET IN TOUCH",
+        cnt_title: "Contact",
+        cnt_text: "Open to <strong>Junior Data Analyst</strong> opportunities (Remote or Hybrid in Kharkiv), test assignments, and interviews. Feel free to reach out via:",
+        footer_text: "© 2026 IRYNA MYRNA • Junior Data Analyst • Kharkiv, Ukraine • +380 66 186 82 41"
+      }
+    };
+
+    // Language Switcher Logic
+    const langUkBtn = document.getElementById('langUk');
+    const langEnBtn = document.getElementById('langEn');
+    const htmlEl = document.documentElement;
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.uk;
+      htmlEl.setAttribute('lang', lang);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      langUkBtn.classList.toggle('active', lang === 'uk');
+      langEnBtn.classList.toggle('active', lang === 'en');
+      localStorage.setItem('portfolio-lang', lang);
+    }
+
+    const savedLang = localStorage.getItem('portfolio-lang') || 'uk';
+    setLanguage(savedLang);
+
+    langUkBtn.addEventListener('click', () => setLanguage('uk'));
+    langEnBtn.addEventListener('click', () => setLanguage('en'));
+
     // Dark / Light Theme Toggle
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = document.getElementById('themeIcon');
     const themeLabel = document.getElementById('themeLabel');
-    const htmlEl = document.documentElement;
 
     const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
     setTheme(savedTheme);
